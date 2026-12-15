@@ -46,9 +46,28 @@ Minimal example (`rules/minecraft/baseline.json`):
   "name": "minecraft-baseline",
   "protocol": "minecraft",
   "max_frame_bytes": 2097152,
-  "state_limits": { "handshake": 1024, "status": 4096, "login": 65536, "play": 2097152 },
-  "allowed_ids": { "handshake": [0], "status": [0, 1], "login": [0, 1, 2, 3] },
+  "states": [
+    { "name": "handshake", "max_bytes": 1024, "allowed_ids": [0] },
+    { "name": "status", "max_bytes": 4096, "allowed_ids": [0, 1] },
+    { "name": "login", "max_bytes": 65536, "allowed_ids": [0, 1, 2, 3] },
+    { "name": "play", "max_bytes": 2097152 }
+  ],
   "rate_limit_packets_per_sec": 200
+}
+```
+
+A UDP ruleset (Source engine) looks the same with datagram-oriented states:
+
+```json
+{
+  "name": "source-baseline",
+  "protocol": "source",
+  "max_frame_bytes": 65536,
+  "states": [
+    { "name": "query", "max_bytes": 1400, "allowed_ids": [84, 85, 86, 87] },
+    { "name": "play", "max_bytes": 1400 }
+  ],
+  "rate_limit_packets_per_sec": 100
 }
 ```
 
@@ -56,10 +75,10 @@ Meaning of the fields:
 
 | Field | Effect |
 |---|---|
-| `max_frame_bytes` | Drop any frame (length prefix excluded) larger than this |
-| `state_limits.<state>` | Per protocol-state frame size limit (`handshake`, `status`, `login`, `play`) |
-| `allowed_ids.<state>` | Allowlist of packet IDs per state; omitted for `play` = allow all IDs |
-| `rate_limit_packets_per_sec` | Close connections exceeding this packet rate |
+| `max_frame_bytes` | Drop any frame/datagram larger than this |
+| `states[]` | Per protocol-state rules: `name`, `max_bytes`, `allowed_ids` (null = allow all). State names are protocol-specific (`handshake`/`status`/`login`/`play` for Minecraft; `query`/`play` for Source) |
+| `rate_limit_packets_per_sec` | Drop/close on exceeding this packet rate |
+| `field_rules[]` | Per-packet payload field validation (typed fields, `max_len`/`max_value`, `allow_trailing`) |
 | `field_rules` | Per-packet **payload field validation**: typed fields parsed sequentially from the packet body (`varint`, `string`, `bytes`, `u8`/`u16`/`u32`/`i16`/`i32`/`i64`, `boolean`), with optional `max_len` / `max_value` caps and `allow_trailing` for strict length checks. Packets with truncated or over-limit fields are dropped. Packet IDs are protocol-version specific — note the version in `packet_name`. |
 
 Example `field_rules` entry (see `rules/minecraft/baseline.json`):

@@ -15,32 +15,30 @@
       "default": 2097152,
       "description": "Drop any frame whose body (packet id + data) exceeds this many bytes."
     },
-    "state_limits": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "handshake": { "type": "integer", "minimum": 1, "default": 1024 },
-        "status": { "type": "integer", "minimum": 1, "default": 4096 },
-        "login": { "type": "integer", "minimum": 1, "default": 65536 },
-        "play": { "type": "integer", "minimum": 1, "default": 2097152 }
-      },
-      "description": "Per protocol-state frame size limits."
-    },
-    "allowed_ids": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "handshake": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "default": [0] },
-        "status": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "default": [0, 1] },
-        "login": { "type": "array", "items": { "type": "integer", "minimum": 0 }, "default": [0, 1, 2, 3] },
-        "play": {
-          "type": ["array", "null"],
-          "items": { "type": "integer", "minimum": 0 },
-          "default": null,
-          "description": "Allowlist of packet IDs; null = allow all."
+    "states": {
+      "type": "array",
+      "default": [],
+      "description": "Per protocol-state rules, keyed by state name (e.g. handshake/status/login/play for Minecraft, query/play for Source). States not listed allow all packet IDs with only the global max_frame_bytes cap.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "max_bytes": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 2097152,
+            "description": "Drop frames/datagrams larger than this in this state."
+          },
+          "allowed_ids": {
+            "type": ["array", "null"],
+            "items": { "type": "integer", "minimum": 0 },
+            "default": null,
+            "description": "Allowlist of packet IDs in this state; null/omitted = allow all."
+          }
         }
-      },
-      "description": "Packet-ID allowlists per protocol state."
+      }
     },
     "rate_limit_packets_per_sec": {
       "type": "integer",
