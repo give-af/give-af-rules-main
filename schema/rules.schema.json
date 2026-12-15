@@ -21,7 +21,8 @@
       "type": "integer",
       "minimum": 1,
       "default": 2097152,
-      "description": "Drop any frame whose body (packet id + data) exceeds this many bytes."
+      "description": "Drop any frame whose body (packet id + data) exceeds this many bytes.",
+      "maximum": 16777216
     },
     "states": {
       "type": "array",
@@ -152,7 +153,8 @@
       "type": "integer",
       "minimum": 1,
       "default": 65536,
-      "description": "Max reassembled split-packet size in bytes. Larger splits are dropped."
+      "description": "Max reassembled split-packet size in bytes. Larger splits are dropped.",
+      "maximum": 65536
     }
   }
 }
