@@ -78,6 +78,8 @@ Meaning of the fields:
 | `max_frame_bytes` | Drop any frame/datagram larger than this |
 | `states[]` | Per protocol-state rules: `name`, `max_bytes`, `allowed_ids` (null = allow all). State names are protocol-specific (`handshake`/`status`/`login`/`play` for Minecraft; `query`/`play` for Source) |
 | `rate_limit_packets_per_sec` | Drop/close on exceeding this packet rate |
+| `max_split_fragments` | Max fragments per split packet (UDP reassembly); oversized splits dropped |
+| `max_reassembled_bytes` | Max reassembled split-packet size in bytes |
 | `field_rules[]` | Per-packet payload field validation (typed fields, `max_len`/`max_value`, `allow_trailing`) |
 | `field_rules` | Per-packet **payload field validation**: typed fields parsed sequentially from the packet body (`varint`, `string`, `bytes`, `u8`/`u16`/`u32`/`i16`/`i32`/`i64`, `boolean`), with optional `max_len` / `max_value` caps and `allow_trailing` for strict length checks. Packets with truncated or over-limit fields are dropped. Packet IDs are protocol-version specific — note the version in `packet_name`. |
 
