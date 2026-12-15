@@ -1,0 +1,15 @@
+{
+  "name": "source-baseline",
+  "protocol": "source",
+  "max_frame_bytes": 65536,
+  "states": [
+    {
+      "name": "query",
+      "max_bytes": 1400,
+      "allowed_ids": [84, 85, 86, 87]
+    },
+    { "name": "play", "max_bytes": 1400 }
+  ],
+  "rate_limit_packets_per_sec": 100,
+  "field_rules": []
+}

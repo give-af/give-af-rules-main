@@ -6,7 +6,14 @@
       "game": "minecraft",
       "path": "rules/minecraft/baseline.json",
       "version": "0.1.0",
-      "description": "Baseline packet validation for Minecraft Java Edition: per-state frame size limits, packet-ID allowlists for handshake/status/login, packet rate limiting."
+      "description": "Baseline packet validation for Minecraft Java Edition: per-state frame size limits, packet-ID allowlists for handshake/status/login, packet rate limiting, field-level payload checks."
+    },
+    {
+      "name": "source-baseline",
+      "game": "source-engine",
+      "path": "rules/source/baseline.json",
+      "version": "0.1.0",
+      "description": "Baseline for Source engine UDP traffic: A2S query allowlist, 1400-byte datagram cap, rate limiting. Split (fragmented) packets are rejected by the dissector in v1."
     }
   ]
 }
