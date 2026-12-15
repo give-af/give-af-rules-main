@@ -60,6 +60,23 @@ Meaning of the fields:
 | `state_limits.<state>` | Per protocol-state frame size limit (`handshake`, `status`, `login`, `play`) |
 | `allowed_ids.<state>` | Allowlist of packet IDs per state; omitted for `play` = allow all IDs |
 | `rate_limit_packets_per_sec` | Close connections exceeding this packet rate |
+| `field_rules` | Per-packet **payload field validation**: typed fields parsed sequentially from the packet body (`varint`, `string`, `bytes`, `u8`/`u16`/`u32`/`i16`/`i32`/`i64`, `boolean`), with optional `max_len` / `max_value` caps and `allow_trailing` for strict length checks. Packets with truncated or over-limit fields are dropped. Packet IDs are protocol-version specific — note the version in `packet_name`. |
+
+Example `field_rules` entry (see `rules/minecraft/baseline.json`):
+
+```json
+"field_rules": [
+  {
+    "state": "play",
+    "packet_id": 5,
+    "packet_name": "chat_message_serverbound (protocol 767 / 1.20.x)",
+    "fields": [
+      { "type": "string", "max_len": 256 },
+      { "type": "boolean" }
+    ]
+  }
+]
+```
 
 For complex, stateful matching that JSON can't express, `give-af` supports
 native rule plugins (stable C ABI, see `give-af-core/include/gaf_plugin.h`).
