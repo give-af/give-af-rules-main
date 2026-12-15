@@ -1,0 +1,73 @@
+# give-af rules
+
+Curated rulesets for [give-af](../give-af-core) — the Game Application Firewall.
+
+The engine lives in `give-af/give-af-core`; this repo holds the **official,
+curated rulesets** plus the registry index. Community rulesets do **not** need a
+PR here: anyone can publish their own ruleset repo and users can point
+`give-af` at it directly (signed bundles, see [SIGNING.md](SIGNING.md)).
+
+## Layout
+
+```
+rules/<game>/<ruleset>.json   rulesets (human-readable, auditable)
+schema/rules.schema.json      JSON Schema for rulesets
+registry.json                 index of official rulesets
+SIGNING.md                    how signed ruleset distribution works
+```
+
+## Using a ruleset
+
+```sh
+git clone https://github.com/give-af/give-af-rules-main
+```
+
+Then point `give-af` at the rules directory in your `config.json`:
+
+```json
+{ "rules_dir": "give-af-rules-main/rules" }
+```
+
+`give-af` loads every `*.json` file in `rules_dir` recursively is *not*
+supported in v1 — drop rulesets into a flat directory per game
+(e.g. `rules/minecraft/`) and set `rules_dir` to that directory.
+
+## Authoring your own ruleset
+
+Rulesets are plain JSON validated against
+[schema/rules.schema.json](schema/rules.schema.json). They are human-readable on
+purpose: users should be able to read exactly what a ruleset does before
+installing it. No code execution.
+
+Minimal example (`rules/minecraft/baseline.json`):
+
+```json
+{
+  "name": "minecraft-baseline",
+  "protocol": "minecraft",
+  "max_frame_bytes": 2097152,
+  "state_limits": { "handshake": 1024, "status": 4096, "login": 65536, "play": 2097152 },
+  "allowed_ids": { "handshake": [0], "status": [0, 1], "login": [0, 1, 2, 3] },
+  "rate_limit_packets_per_sec": 200
+}
+```
+
+Meaning of the fields:
+
+| Field | Effect |
+|---|---|
+| `max_frame_bytes` | Drop any frame (length prefix excluded) larger than this |
+| `state_limits.<state>` | Per protocol-state frame size limit (`handshake`, `status`, `login`, `play`) |
+| `allowed_ids.<state>` | Allowlist of packet IDs per state; omitted for `play` = allow all IDs |
+| `rate_limit_packets_per_sec` | Close connections exceeding this packet rate |
+
+For complex, stateful matching that JSON can't express, `give-af` supports
+native rule plugins (stable C ABI, see `give-af-core/include/gaf_plugin.h`).
+Plugins are loaded only from explicitly configured local paths.
+
+## Publishing a community ruleset
+
+1. Create your own repo with `rules/` + `registry.json`.
+2. Sign the registry with your ed25519 key (see [SIGNING.md](SIGNING.md)).
+3. Users add your repo URL + public key to their `give-af` config. No PR to
+   this repo needed.

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "rulesets": [
+    {
+      "name": "minecraft-baseline",
+      "game": "minecraft",
+      "path": "rules/minecraft/baseline.json",
+      "version": "0.1.0",
+      "description": "Baseline packet validation for Minecraft Java Edition: per-state frame size limits, packet-ID allowlists for handshake/status/login, packet rate limiting."
+    }
+  ]
+}
