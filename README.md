@@ -101,6 +101,14 @@ For complex, stateful matching that JSON can't express, `give-af` supports
 native rule plugins (stable C ABI, see `give-af-core/include/gaf_plugin.h`).
 Plugins are loaded only from explicitly configured local paths.
 
+
+## Rule libraries (compiled, signed)
+
+Stateful rules that JSON can't express (tracking values across packets, flow
+state) are compiled libraries in `libs/` — see [libs/README.md](libs/README.md).
+They are built by CI, shipped in this bundle, and covered by the bundle's
+ML-DSA-65 signature; give-af loads them only after verification.
+
 ## Publishing a community ruleset
 
 1. Create your own repo with `rules/` + `registry.json`.
