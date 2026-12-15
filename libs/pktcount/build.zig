@@ -8,9 +8,10 @@ pub fn build(b: *std.Build) void {
         .target = target,
         .optimize = optimize,
     });
-    const lib = b.addSharedLibrary(.{
+    const lib = b.addLibrary(.{
         .name = "pktcount",
         .root_module = mod,
+        .linkage = .dynamic,
     });
     b.installArtifact(lib);
 }
