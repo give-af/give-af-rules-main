@@ -71,3 +71,11 @@ Plugins are loaded only from explicitly configured local paths.
 2. Sign the registry with your ed25519 key (see [SIGNING.md](SIGNING.md)).
 3. Users add your repo URL + public key to their `give-af` config. No PR to
    this repo needed.
+
+## Trademarks
+
+All game and product names referenced in this project are trademarks of
+their respective owners. give-af is an independent project, not affiliated
+with, endorsed by, or sponsored by any game developer or publisher. Games and
+products are referenced to state which applications are supported by a
+ruleset.
