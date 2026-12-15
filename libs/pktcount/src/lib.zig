@@ -73,3 +73,22 @@ const plugin = Plugin{
 export fn gaf_plugin_init() *Plugin {
     return @constCast(&plugin);
 }
+
+test "flow passes until cap, then drops" {
+    const p = gaf_plugin_init();
+    const flow = p.on_flow_open.?(p).?;
+    defer p.on_flow_close.?(p, flow);
+    var data: [4]u8 = .{ 0, 0, 0, 0 };
+    for (0..max_packets_per_flow) |_| {
+        try std.testing.expectEqual(GAF_PASS, p.on_packet(p, flow, 0, 0, 0, &data, data.len));
+    }
+    try std.testing.expectEqual(GAF_DROP, p.on_packet(p, flow, 0, 0, 0, &data, data.len));
+}
+
+test "null flow context always passes" {
+    const p = gaf_plugin_init();
+    var data: [4]u8 = .{ 0, 0, 0, 0 };
+    for (0..max_packets_per_flow + 5) |_| {
+        try std.testing.expectEqual(GAF_PASS, p.on_packet(p, null, 0, 0, 0, &data, data.len));
+    }
+}
