@@ -47,6 +47,58 @@
       "minimum": 1,
       "default": 200,
       "description": "Close connections exceeding this packet rate."
+    },
+    "field_rules": {
+      "type": "array",
+      "default": [],
+      "description": "Per-packet payload field validation. Fields are parsed sequentially from the packet payload; a packet is dropped if a field is truncated, exceeds its limit, or (with allow_trailing=false) leaves unexpected trailing bytes.",
+      "items": {
+        "type": "object",
+        "required": ["packet_id", "fields"],
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": ["handshake", "status", "login", "play"],
+            "default": "play"
+          },
+          "packet_id": { "type": "integer", "minimum": 0 },
+          "packet_name": {
+            "type": "string",
+            "description": "Human-readable name, e.g. 'chat_message_serverbound (protocol 767)'. Packet IDs are protocol-version specific."
+          },
+          "allow_trailing": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether bytes after the last declared field are allowed."
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["varint", "string", "bytes", "u8", "u16", "u32", "i16", "i32", "i64", "boolean"],
+                  "description": "varint: VarInt, optional max_value. string/bytes: VarInt-length-prefixed, optional max_len. u8/u16/u32/i16/i32/i64: fixed-width big-endian. boolean: 1 byte."
+                },
+                "max_len": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Max length for string/bytes fields."
+                },
+                "max_value": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "Max value for varint fields."
+                }
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

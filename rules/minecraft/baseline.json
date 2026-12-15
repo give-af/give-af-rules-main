@@ -13,5 +13,19 @@
     "status": [0, 1],
     "login": [0, 1, 2, 3]
   },
-  "rate_limit_packets_per_sec": 200
+  "rate_limit_packets_per_sec": 200,
+  "field_rules": [
+    {
+      "state": "play",
+      "packet_id": 5,
+      "packet_name": "chat_message_serverbound (protocol 767 / 1.20.x)",
+      "fields": [
+        { "type": "string", "max_len": 256 },
+        { "type": "boolean" },
+        { "type": "i64" },
+        { "type": "varint", "max_value": 64 },
+        { "type": "boolean" }
+      ]
+    }
+  ]
 }
