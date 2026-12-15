@@ -114,7 +114,7 @@ ML-DSA-65 signature; give-af loads them only after verification.
 ## Publishing a community ruleset
 
 1. Create your own repo with `rules/` + `registry.json`.
-2. Sign the registry with your ed25519 key (see [SIGNING.md](SIGNING.md)).
+2. Sign the registry with your ML-DSA-65 key (see [SIGNING.md](SIGNING.md)).
 3. Users add your repo URL + public key to their `give-af` config. No PR to
    this repo needed.
 
