@@ -6,10 +6,20 @@
     {
       "name": "query",
       "max_bytes": 1400,
-      "allowed_ids": [84, 85, 86, 87]
+      "allowed_ids": [
+        84,
+        85,
+        86,
+        87
+      ]
     },
-    { "name": "play", "max_bytes": 1400 }
+    {
+      "name": "play",
+      "max_bytes": 1400
+    }
   ],
   "rate_limit_packets_per_sec": 100,
-  "field_rules": []
+  "field_rules": [],
+  "max_split_fragments": 64,
+  "max_reassembled_bytes": 65536
 }

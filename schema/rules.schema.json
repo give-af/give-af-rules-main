@@ -4,11 +4,19 @@
   "title": "give-af ruleset",
   "description": "Human-readable ruleset for the give-af Game Application Firewall. Loaded from a local directory or a signed remote bundle.",
   "type": "object",
-  "required": ["name"],
+  "required": [
+    "name"
+  ],
   "additionalProperties": false,
   "properties": {
-    "name": { "type": "string", "minLength": 1 },
-    "protocol": { "type": "string", "default": "minecraft" },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "protocol": {
+      "type": "string",
+      "default": "minecraft"
+    },
     "max_frame_bytes": {
       "type": "integer",
       "minimum": 1,
@@ -21,10 +29,15 @@
       "description": "Per protocol-state rules, keyed by state name (e.g. handshake/status/login/play for Minecraft, query/play for Source). States not listed allow all packet IDs with only the global max_frame_bytes cap.",
       "items": {
         "type": "object",
-        "required": ["name"],
+        "required": [
+          "name"
+        ],
         "additionalProperties": false,
         "properties": {
-          "name": { "type": "string", "minLength": 1 },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
           "max_bytes": {
             "type": "integer",
             "minimum": 1,
@@ -32,8 +45,14 @@
             "description": "Drop frames/datagrams larger than this in this state."
           },
           "allowed_ids": {
-            "type": ["array", "null"],
-            "items": { "type": "integer", "minimum": 0 },
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
             "default": null,
             "description": "Allowlist of packet IDs in this state; null/omitted = allow all."
           }
@@ -52,15 +71,26 @@
       "description": "Per-packet payload field validation. Fields are parsed sequentially from the packet payload; a packet is dropped if a field is truncated, exceeds its limit, or (with allow_trailing=false) leaves unexpected trailing bytes.",
       "items": {
         "type": "object",
-        "required": ["packet_id", "fields"],
+        "required": [
+          "packet_id",
+          "fields"
+        ],
         "additionalProperties": false,
         "properties": {
           "state": {
             "type": "string",
-            "enum": ["handshake", "status", "login", "play"],
+            "enum": [
+              "handshake",
+              "status",
+              "login",
+              "play"
+            ],
             "default": "play"
           },
-          "packet_id": { "type": "integer", "minimum": 0 },
+          "packet_id": {
+            "type": "integer",
+            "minimum": 0
+          },
           "packet_name": {
             "type": "string",
             "description": "Human-readable name, e.g. 'chat_message_serverbound (protocol 767)'. Packet IDs are protocol-version specific."
@@ -74,12 +104,25 @@
             "type": "array",
             "items": {
               "type": "object",
-              "required": ["type"],
+              "required": [
+                "type"
+              ],
               "additionalProperties": false,
               "properties": {
                 "type": {
                   "type": "string",
-                  "enum": ["varint", "string", "bytes", "u8", "u16", "u32", "i16", "i32", "i64", "boolean"],
+                  "enum": [
+                    "varint",
+                    "string",
+                    "bytes",
+                    "u8",
+                    "u16",
+                    "u32",
+                    "i16",
+                    "i32",
+                    "i64",
+                    "boolean"
+                  ],
                   "description": "varint: VarInt, optional max_value. string/bytes: VarInt-length-prefixed, optional max_len. u8/u16/u32/i16/i32/i64: fixed-width big-endian. boolean: 1 byte."
                 },
                 "max_len": {
@@ -97,6 +140,19 @@
           }
         }
       }
+    },
+    "max_split_fragments": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64,
+      "default": 64,
+      "description": "Max fragments per split packet (Source engine reassembly). Splits exceeding this are dropped."
+    },
+    "max_reassembled_bytes": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 65536,
+      "description": "Max reassembled split-packet size in bytes. Larger splits are dropped."
     }
   }
 }
