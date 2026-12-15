@@ -20,5 +20,9 @@ jobs:
       - name: Build rule libraries
         run: |
           for d in libs/*/; do
-            (cd "$d" && zig build)
+            (cd "$d" && zig build && zig build test)
           done
+      - name: Validate rules against schema + registry consistency
+        run: |
+          pip install --quiet jsonschema
+          python3 tests/validate.py
