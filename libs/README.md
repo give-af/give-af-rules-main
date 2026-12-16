@@ -1,15 +1,14 @@
 # Rule libraries
 
-Compiled rule libraries (stateful, cross-packet logic) live here as source,
-under `libs/<name>/`. Each is a Zig shared library implementing the C ABI from
-`give-af-core/include/gaf_plugin.h` (`gaf_plugin_init` entry point).
+Compiled rule libraries are native plugins loaded by give-af through a stable
+C ABI (`give-af-core/include/gaf_plugin.h`), exported via `gaf_plugin_init`.
 
-Build with `zig build` inside a library directory (CI does this for every
-`libs/*/`). The resulting `*.so` is shipped in this bundle and covered by
-the bundle's `MANIFEST`/`MANIFEST.sig` (ML-DSA-65) — give-af loads it only after
-signature + hash verification.
+`pktcount/` is a minimal example written in **Rust** (`cdylib`): it drops a
+flow after 10000 packets. Build it with:
 
-## Example: `pktcount`
+```sh
+cd libs/pktcount && cargo build --release   # produces libpktcount.so
+```
 
-Tracks a packet counter per flow (TCP connection / UDP session) and drops the
-flow after 10,000 packets — a minimal demonstration of per-flow stateful rules.
+Ship the resulting `libpktcount.so` inside a signed rules bundle (`libs/`),
+or point `plugins` in the give-af config at a local path.

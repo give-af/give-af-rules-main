@@ -12,15 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # GitHub Actions cannot use actions hosted outside GitHub; use the
-      # GitHub mirror of codeberg.org/mlugg/setup-zig instead.
-      - uses: mlugg/setup-zig@v2
-        with:
-          version: 0.17.1
-      - name: Build rule libraries
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build + test rule libraries
         run: |
           for d in libs/*/; do
-            (cd "$d" && zig build && zig build test)
+            (cd "$d" && cargo build --release && cargo test)
           done
       - name: Validate rules against schema + registry consistency
         run: |
