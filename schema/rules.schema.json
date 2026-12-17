@@ -22,7 +22,7 @@
       "minimum": 1,
       "default": 2097152,
       "description": "Drop any frame whose body (packet id + data) exceeds this many bytes.",
-      "maximum": 16777216
+      "maximum": 4194304
     },
     "states": {
       "type": "array",
