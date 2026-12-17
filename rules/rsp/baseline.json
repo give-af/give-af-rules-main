@@ -1,0 +1,10 @@
+{
+  "name": "rsp-baseline",
+  "protocol": "rsp",
+  "max_frame_bytes": 65536,
+  "rate_limit_packets_per_sec": 50,
+  "states": [
+    { "name": "play", "max_bytes": 65536, "allowed_ids": [0, 1, 2] }
+  ],
+  "field_rules": []
+}

@@ -56,6 +56,20 @@
       "path": "rules/raknet/baseline.json",
       "version": "0.1.0",
       "description": "Header-only baseline for RakNet-based games (Minecraft Bedrock, Roblox, GTA V): 1400-byte datagrams; offline connection-setup ids allowlisted (ping/open-connection/disconnect); offline magic validated; in-game traffic capped but not decrypted."
+    },
+    {
+      "name": "frostbite-baseline",
+      "game": "frostbite (battlefield, udp)",
+      "path": "rules/frostbite/baseline.json",
+      "version": "0.1.0",
+      "description": "Frostbite in-game UDP traffic: size/rate caps only (in-game protocol is undocumented/encrypted, so no header parsing). 1400-byte datagrams, 100 pkt/s."
+    },
+    {
+      "name": "rsp-baseline",
+      "game": "frostbite rsp admin (tcp)",
+      "path": "rules/rsp/baseline.json",
+      "version": "0.1.0",
+      "description": "Frostbite RSP remote-admin protocol over TCP: 64 KiB frame cap, packet types request/response/event only, 50 pkt/s."
     }
   ]
 }
