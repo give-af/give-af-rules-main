@@ -28,6 +28,13 @@
       "path": "rules/quake3/baseline.json",
       "version": "0.1.0",
       "description": "Baseline for Quake III Arena / QuakeWorld (UDP): 1400-byte datagram cap; connectionless OOB commands limited to connect/getstatus/rcon/status; game packets capped at 1400 bytes."
+    },
+    {
+      "name": "goldsrc-baseline",
+      "game": "goldsrc",
+      "path": "rules/goldsrc/baseline.json",
+      "version": "0.1.0",
+      "description": "Baseline for GoldSrc (Half-Life / Counter-Strike 1.6) UDP traffic: same wire format as Source; OOB query allowlist T(84)/I(73)/E(69); 1400-byte datagram cap; split reassembly caps."
     }
   ]
 }
