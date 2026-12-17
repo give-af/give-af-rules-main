@@ -49,6 +49,13 @@
       "path": "rules/factorio/baseline.json",
       "version": "0.1.0",
       "description": "Baseline for Factorio multiplayer (TCP): 4 MiB frame cap (map chunks are large), 1 MiB per-packet cap in play state, 100 pkt/s. Packet-ID allowlists can be added per deployment."
+    },
+    {
+      "name": "raknet-baseline",
+      "game": "raknet (bedrock/roblox/gta-v)",
+      "path": "rules/raknet/baseline.json",
+      "version": "0.1.0",
+      "description": "Header-only baseline for RakNet-based games (Minecraft Bedrock, Roblox, GTA V): 1400-byte datagrams; offline connection-setup ids allowlisted (ping/open-connection/disconnect); offline magic validated; in-game traffic capped but not decrypted."
     }
   ]
 }
