@@ -1,0 +1,10 @@
+{
+  "name": "frostbite-baseline",
+  "protocol": "frostbite",
+  "max_frame_bytes": 1400,
+  "rate_limit_packets_per_sec": 100,
+  "states": [
+    { "name": "play", "max_bytes": 1400 }
+  ],
+  "field_rules": []
+}
