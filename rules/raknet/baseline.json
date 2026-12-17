@@ -7,9 +7,22 @@
     {
       "name": "query",
       "max_bytes": 1400,
-      "allowed_ids": [0, 1, 5, 6, 7, 8, 21]
+      "allowed_ids": [
+        0,
+        1,
+        5,
+        6,
+        7,
+        8,
+        21
+      ]
     },
-    { "name": "play", "max_bytes": 1400 }
+    {
+      "name": "play",
+      "max_bytes": 1400
+    }
   ],
-  "field_rules": []
+  "field_rules": [],
+  "max_split_fragments": 64,
+  "max_reassembled_bytes": 65536
 }
