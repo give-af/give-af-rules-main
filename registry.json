@@ -14,6 +14,20 @@
       "path": "rules/source/baseline.json",
       "version": "0.1.0",
       "description": "Baseline for Source engine UDP traffic: A2S query allowlist, 1400-byte datagram cap, rate limiting. Split (fragmented) packets are rejected by the dissector in v1."
+    },
+    {
+      "name": "terraria-baseline",
+      "game": "terraria",
+      "path": "rules/terraria/baseline.json",
+      "version": "0.1.0",
+      "description": "Baseline for Terraria (TCP): 1 MiB frame cap, 256 KiB per-packet cap in play state, rate limiting. Packet-ID allowlists can be added per deployment."
+    },
+    {
+      "name": "quake3-baseline",
+      "game": "quake3",
+      "path": "rules/quake3/baseline.json",
+      "version": "0.1.0",
+      "description": "Baseline for Quake III Arena / QuakeWorld (UDP): 1400-byte datagram cap; connectionless OOB commands limited to connect/getstatus/rcon/status; game packets capped at 1400 bytes."
     }
   ]
 }

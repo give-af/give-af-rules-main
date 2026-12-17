@@ -1,0 +1,15 @@
+{
+  "name": "quake3-baseline",
+  "protocol": "quake3",
+  "max_frame_bytes": 1400,
+  "rate_limit_packets_per_sec": 100,
+  "states": [
+    {
+      "name": "query",
+      "max_bytes": 1400,
+      "allowed_ids": [99, 103, 114, 115]
+    },
+    { "name": "play", "max_bytes": 1400 }
+  ],
+  "field_rules": []
+}
