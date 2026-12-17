@@ -1,0 +1,17 @@
+{
+  "name": "ue4-baseline",
+  "protocol": "ue4",
+  "max_frame_bytes": 1024,
+  "rate_limit_packets_per_sec": 100,
+  "states": [
+    {
+      "name": "query",
+      "max_bytes": 1024
+    },
+    {
+      "name": "play",
+      "max_bytes": 1024
+    }
+  ],
+  "field_rules": []
+}

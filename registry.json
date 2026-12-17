@@ -13,7 +13,7 @@
       "game": "source-engine",
       "path": "rules/source/baseline.json",
       "version": "0.1.0",
-      "description": "Baseline for Source engine UDP traffic: A2S query allowlist, 1400-byte datagram cap, rate limiting. Split (fragmented) packets are rejected by the dissector in v1."
+      "description": "Baseline for Source engine UDP traffic: A2S query allowlist, 1400-byte datagram cap, rate limiting. Split (fragmented) datagrams are reassembled per session with caps (max_split_fragments / max_reassembled_bytes)."
     },
     {
       "name": "terraria-baseline",
@@ -70,6 +70,13 @@
       "path": "rules/rsp/baseline.json",
       "version": "0.1.0",
       "description": "Frostbite RSP remote-admin protocol over TCP: 64 KiB frame cap, packet types request/response/event only, 50 pkt/s."
+    },
+    {
+      "name": "ue4-baseline",
+      "game": "unreal engine 4/5 (ark, palworld, ...)",
+      "path": "rules/ue4/baseline.json",
+      "version": "0.1.0",
+      "description": "Baseline for Unreal Engine 4/5 UDP traffic: handshake (query) vs game (play) classification via the bHandshake bit, 1024-byte datagram cap (UE4 MAX_PACKET_SIZE), rate limiting. Bunches are bit-packed and not parsed."
     }
   ]
 }
