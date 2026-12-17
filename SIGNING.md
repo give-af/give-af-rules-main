@@ -10,7 +10,7 @@ users must be able to trust what they install.
 2. The publisher runs `give-af sign <repo> --key publisher.sec.hex`, producing
    `MANIFEST` (sha256 of every file) and `MANIFEST.sig`.
 3. Signatures use **ML-DSA-65 (FIPS 204)** — NIST's post-quantum digital
-   signature standard (CRYSTALS-Dilithium), implemented by Zig's std.crypto.
+   signature standard (CRYSTALS-Dilithium), implemented by the RustCrypto `ml-dsa` crate.
 4. Users pin the publisher's public key in their `give-af` config
    (`rules_source.pubkey`). On load, give-af clones the repo, verifies
    `MANIFEST.sig` against the pinned key, then verifies every file hash.

@@ -1,0 +1,8 @@
+[package]
+name = "pktcount"
+version = "0.1.0"
+edition = "2021"
+description = "Example give-af rule library: drop flows after N packets (C ABI cdylib)"
+
+[lib]
+crate-type = ["cdylib"]
