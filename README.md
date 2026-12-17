@@ -1,6 +1,8 @@
 # give-af rules
 
-Curated rulesets for [give-af](https://github.com/give-af/give-af-core) — the Game Application Firewall.
+**THIS PROJECT IS UNDER DEVELOPMENT AND NOT FIT FOR PRODUCTION USE!**
+
+Curated rulesets for [give-af](https://github.com/give-af/give-af-core) — a Game Application Firewall.
 
 The engine lives in `give-af/give-af-core`; this repo holds the **official,
 curated rulesets** plus the registry index. Community rulesets do **not** need a
