@@ -1,0 +1,10 @@
+{
+  "name": "stardew-baseline",
+  "protocol": "stardew",
+  "max_frame_bytes": 1048576,
+  "rate_limit_packets_per_sec": 200,
+  "states": [
+    { "name": "play", "max_bytes": 65536 }
+  ],
+  "field_rules": []
+}

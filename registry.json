@@ -35,6 +35,13 @@
       "path": "rules/goldsrc/baseline.json",
       "version": "0.1.0",
       "description": "Baseline for GoldSrc (Half-Life / Counter-Strike 1.6) UDP traffic: same wire format as Source; OOB query allowlist T(84)/I(73)/E(69); 1400-byte datagram cap; split reassembly caps."
+    },
+    {
+      "name": "stardew-baseline",
+      "game": "stardew-valley",
+      "path": "rules/stardew/baseline.json",
+      "version": "0.1.0",
+      "description": "Baseline for Stardew Valley multiplayer (TCP): 1 MiB frame cap, 64 KiB per-packet cap in play state, 200 pkt/s. Packet-ID allowlists can be added per deployment."
     }
   ]
 }
